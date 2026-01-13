@@ -38,7 +38,7 @@ class DialogNovaTasca extends StatelessWidget {
         ),
       ),
 
-      content: Container(
+      content: SizedBox(
 
         height: 150,
         width: MediaQuery.of(context).size.width * 0.8,

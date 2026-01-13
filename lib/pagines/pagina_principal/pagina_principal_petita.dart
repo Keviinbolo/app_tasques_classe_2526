@@ -2,9 +2,7 @@ import 'package:app_tasques_classe_2526/colors_app.dart';
 import 'package:app_tasques_classe_2526/components/dialog_nova_tasca.dart';
 import 'package:app_tasques_classe_2526/components/item_tasca.dart';
 import 'package:app_tasques_classe_2526/data/repositori_tasca.dart';
-import 'package:app_tasques_classe_2526/data/tasca.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/adapters.dart';
 
 class PaginaPrincipalPetita extends StatefulWidget {
