@@ -50,7 +50,7 @@ class _ItemTascaState extends State<ItemTasca> {
             backgroundColor: ColorsApp.colorRefusar,
             borderRadius: BorderRadius.circular(10),
             onPressed: (context){
-
+              obreDialogEditarTasca(context);
             },
           ),
 

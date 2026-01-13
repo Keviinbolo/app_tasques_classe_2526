@@ -15,7 +15,6 @@ class PaginaPrincipalPetita extends StatefulWidget {
 class _PaginaPrincipalPetitaState extends State<PaginaPrincipalPetita> {
   @override
   Widget build(BuildContext context) {
-
     RepositoriTasca repositoriTasca = RepositoriTasca();
 
     return Scaffold(
@@ -23,18 +22,13 @@ class _PaginaPrincipalPetitaState extends State<PaginaPrincipalPetita> {
       appBar: AppBar(
         backgroundColor: ColorsApp.colorPrimariAccent,
         title: Text(
-          "App Tasques", 
-          style: TextStyle(
-            color: ColorsApp.colorBlanc,
-          ),
+          "App Tasques",
+          style: TextStyle(color: ColorsApp.colorBlanc),
         ),
         actions: [
           IconButton(
-            onPressed: () {}, 
-            icon: Icon(
-              Icons.person, 
-              color: ColorsApp.colorBlanc,
-            ),
+            onPressed: () {},
+            icon: Icon(Icons.person, color: ColorsApp.colorBlanc),
           ),
         ],
       ),
@@ -46,57 +40,50 @@ class _PaginaPrincipalPetitaState extends State<PaginaPrincipalPetita> {
             height: 2,
             decoration: BoxDecoration(
               color: ColorsApp.colorBlanc,
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 2,
-                ),
-              ],
+              boxShadow: [BoxShadow(blurRadius: 2)],
             ),
           ),
-          
+
           Expanded(
-            // Com tot listener, s'executa sol quan "sent" ("listen") que passa algu. 
+            // Com tot listener, s'executa sol quan "sent" ("listen") que passa algu.
             //    En aquest cas, el "algu" és algun canvi en la box.
             //    El que s'executa automàticament, és el builder.
             child: ValueListenableBuilder(
-
-              valueListenable: Hive.box<List<dynamic>>(RepositoriTasca.nomBoxTasques).listenable(), 
+              valueListenable: Hive.box<List<dynamic>>(
+                RepositoriTasca.nomBoxTasques,
+              ).listenable(),
 
               // Amb el tooltip podem veure el valor que espera rebre.
-              //    En aquest cas, espera rebre una funció que rep 3 parametres, 
+              //    En aquest cas, espera rebre una funció que rep 3 parametres,
               //    i retorna un Widget.
               //    El tercer paràmetre, és un Widget que podem passar.
-              //    Si no es fa servir algun paràmetre, però l'hem de rebre, se li acostuma a 
+              //    Si no es fa servir algun paràmetre, però l'hem de rebre, se li acostuma a
               //    posar de nom "_". En el nostre cas, no el farem servir.
               //    Si el féssim servir, seria un widget, que el podríem utilitzar dins del builder.
               //    L'avantatge de passar aquest widget, és que no es tornar a construir quan es
               //    crida el builder (que es crida cada vegada que hi ha canvis a la llista).
               //    És una optimització.
               builder: (context, Box<List<dynamic>> boxTasques, _) {
-
                 final llistaTasques = repositoriTasca.getLlistaTasques();
 
                 return ListView.builder(
-
                   itemCount: llistaTasques.length,
-                  
+
                   itemBuilder: (context, index) {
                     return ItemTasca(
-                      valorText: llistaTasques[index].titol, 
-                      indexTasca: index, 
-                      valorInicialCheckbox: llistaTasques[index].completada,);
+                      valorText: llistaTasques[index].titol,
+                      indexTasca: index,
+                      valorInicialCheckbox: llistaTasques[index].completada,
+                    );
                   },
-
                 );
-              }
-              
-              
+              },
             ),
-            
+
             /*ListView.builder(
               itemCount: 30,
               itemBuilder: (context, index) {
-                return ItemTasca(valorText: index.toString(),);
+                return ItemTasca(valorText: index.toString());
               },
             ),*/
           ),
@@ -107,34 +94,36 @@ class _PaginaPrincipalPetitaState extends State<PaginaPrincipalPetita> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(
-            onPressed: () {},
-            backgroundColor: ColorsApp.colorPrimariAccent,
-            shape: CircleBorder(side: BorderSide(color: ColorsApp.colorBlanc, width: 2)),
-            child: Icon(Icons.favorite, color: ColorsApp.colorBlanc,),
-          ),
-
-          SizedBox(height: 10,),
-
-          FloatingActionButton(
             onPressed: () {
               obreDialogNovaTasca(context);
             },
             backgroundColor: ColorsApp.colorPrimariAccent,
-            shape: CircleBorder(side: BorderSide(color: ColorsApp.colorBlanc, width: 2)),
-            child: Icon(Icons.add, color: ColorsApp.colorBlanc,),
+            shape: CircleBorder(
+              side: BorderSide(color: ColorsApp.colorBlanc, width: 2),
+            ),
+            child: Icon(Icons.add, color: ColorsApp.colorBlanc),
+          ),
+
+          SizedBox(height: 10),
+          
+          FloatingActionButton(
+            onPressed: () {},
+            backgroundColor: ColorsApp.colorPrimariAccent,
+            shape: CircleBorder(
+              side: BorderSide(color: ColorsApp.colorBlanc, width: 2),
+            ),
+            child: Icon(Icons.person_search_outlined, color: ColorsApp.colorBlanc),
           ),
         ],
       ),
     );
   }
 
-  void obreDialogNovaTasca(BuildContext context){
-
+  void obreDialogNovaTasca(BuildContext context) {
     // showDialog és una funció de Flutter que obre un Dialog que haguem creat/definit.
     showDialog(
-      context: context, 
+      context: context,
       builder: (context) {
-
         return DialogNovaTasca();
       },
     );
